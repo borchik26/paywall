@@ -1,17 +1,41 @@
-# paywall
+# Paywall App
 
-A new Flutter project.
+Простое Flutter приложение с онбордингом и paywall экраном.
 
-## Getting Started
+## Архитектура
 
-This project is a starting point for a Flutter application.
+**MVVM Light** - минималистичная реализация без DI:
+- `ViewModel` - бизнес-логика через `ValueNotifier`
+- `View` - UI с `ValueListenableBuilder`
+- `Model` - data классы
+- `Storage` - персистентность через `SharedPreferences`
 
-A few resources to get you started if this is your first Flutter project:
+Навигация: прямая через `Navigator.push/pop`, без роутинга.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Структура
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```
+lib/
+├── main.dart                    # Entry point, проверка подписки
+├── models/
+│   └── subscription_plan.dart   # Модель тарифа
+├── screens/
+│   ├── onboarding/              # Онбординг с PageView
+│   ├── paywall/                 # Экран покупки + ViewModel
+│   └── home/                    # Главный экран после покупки
+└── storage/
+    └── subscription_storage.dart # SharedPreferences обертка
+```
+
+**Флоу**: `OnboardingScreen` → `PaywallScreen` → `HomeScreen`
+
+## Что улучшить
+
+При большем времени:
+- **DI** (get_it) вместо прямого создания `SubscriptionStorage()`
+- **Роутинг** (go_router) вместо императивной навигации
+- **State management** (Riverpod/Bloc) вместо голых `ValueNotifier`
+- **Реальный IAP** (in_app_purchase) вместо заглушки
+- **Тесты** - unit для ViewModel, widget для UI
+- **Локализация** (intl) вместо хардкода строк
+- **Анимации** между экранами
