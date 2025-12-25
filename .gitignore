@@ -1,0 +1,6 @@
+*
+!.gitignore
+!lib/
+!lib/**
+!README.md
+!pubspec.yaml
